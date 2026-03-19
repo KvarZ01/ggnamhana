@@ -1,129 +1,129 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<title>все знаю ежжи да</title>
-
-<style>
-body {
-    margin: 0;
-    font-family: Arial;
-    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-    color: white;
-    text-align: center;
-}
-
-h1 {
-    margin-top: 40px;
-    font-size: 36px;
-}
-
-.search-box {
-    margin: 30px auto;
-    display: flex;
-    justify-content: center;
-}
-
-input {
-    padding: 15px;
-    width: 300px;
-    border: none;
-    outline: none;
-    background: #1c1c1c;
-    color: white;
-    font-size: 16px;
-}
-
-button {
-    padding: 15px 25px;
-    border: none;
-    background: #00c6ff;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-button:hover {
-    background: #0072ff;
-    color: white;
-}
-
-.results {
-    width: 60%;
-    margin: 20px auto;
-    text-align: left;
-}
-
-.result {
-    background: #1c1c1c;
-    padding: 15px;
-    margin-bottom: 10px;
-    border-radius: 8px;
-}
-
-a {
-    color: #00c6ff;
-    text-decoration: none;
-    font-size: 18px;
-}
-
-a:hover {
-    text-decoration: underline;
-}
-</style>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Кликер 18+ v2 — Раздеваем waifu</title>
+  <style>
+    body {
+      margin:0; height:100vh; background:#0d0015; color:#ffccff; font-family:Arial, sans-serif;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden;
+    }
+    #girl {
+      width: 360px; height: 540px; object-fit: contain; border-radius: 16px;
+      box-shadow: 0 0 40px #ff00aa; transition: all 0.4s;
+      image-rendering: crisp-edges;
+    }
+    #girl:hover { transform: scale(1.04); }
+    #counter {
+      font-size: 80px; margin: 10px 0; text-shadow: 0 0 20px #ff69b4;
+    }
+    .actions {
+      margin: 20px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+    }
+    button {
+      padding: 14px 38px; font-size: 22px; background: linear-gradient(#c2185b, #880e4f);
+      border: none; color: white; border-radius: 50px; cursor: pointer; user-select: none;
+      box-shadow: 0 6px 20px rgba(200,24,91,0.5); transition: all 0.2s;
+    }
+    button:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(200,24,91,0.7); }
+    button:active { transform: scale(0.94); }
+    #level {
+      font-size: 28px; margin: 8px; opacity: 0.9;
+    }
+    .hidden { display: none; }
+  </style>
 </head>
 <body>
 
-<h1>все знаю ежжи да</h1>
+  <h1 id="counter">0</h1>
+  <div id="level">Уровень возбуждения: 0%</div>
 
-<div class="search-box">
-    <input type="text" id="query" placeholder="Введите запрос...">
-    <button onclick="search()">Поиск</button>
-</div>
+  <img id="girl" src="https://via.placeholder.com/360x540/2e003e/ffffff?text=Одежда+полная" alt="waifu">
 
-<div class="results" id="results"></div>
+  <div class="actions">
+    <button onclick="clickAction('hand')">Рука ♥</button>
+    <button onclick="clickAction('kiss')">Поцелуй 😘</button>
+    <button onclick="clickAction('touch')">Ласки ниже 🔥</button>
+  </div>
 
-<script>
-async function search() {
-    let query = document.getElementById("query").value;
-    let resultsDiv = document.getElementById("results");
+  <!-- Звуки -->
+  <audio id="moanSoft" preload="auto">
+    <source src="https://gfxsounds.com/wp-content/uploads/2024/06/Adult-female-moan-in-pain.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="moanMedium" preload="auto">
+    <source src="https://assets.codepen.io/605876/pleasure-moan-short.mp3" type="audio/mpeg"> <!-- если не работает — замени -->
+  </audio>
+  <audio id="moanIntense" preload="auto">
+    <source src="https://freesound.org/data/previews/698/698526_14048835-lq.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="finish" preload="auto">
+    <source src="https://assets.codepen.io/605876/female-orgasm-short.mp3" type="audio/mpeg"> <!-- placeholder, ищи реальный -->
+  </audio>
 
-    resultsDiv.innerHTML = "Загрузка...";
+  <script>
+    let points = 0;
+    let level = 0;
+    const counter = document.getElementById('counter');
+    const levelText = document.getElementById('level');
+    const girl = document.getElementById('girl');
 
-    try {
-        let response = await fetch("https://api.duckduckgo.com/?q=" + query + "&format=json&pretty=1");
-        let data = await response.json();
+    const stages = [
+      "https://via.placeholder.com/360x540/2e003e/ffffff?text=Одежда+полная",
+      "https://via.placeholder.com/360x540/4b0082/ff69b4?text=Топ+снят",
+      "https://via.placeholder.com/360x540/8a2be2/c71585?text=Лифчик+снят+😏",
+      "https://via.placeholder.com/360x540/9932cc/ff1493?text=Трусики+на+полу",
+      "https://via.placeholder.com/360x540/4b0082/000?text=Полностью+голая+🔞"
+    ];
 
-        resultsDiv.innerHTML = "";
+    const sounds = {
+      hand: document.getElementById('moanSoft'),
+      kiss: document.getElementById('moanMedium'),
+      touch: document.getElementById('moanIntense'),
+      finish: document.getElementById('finish')
+    };
 
-        if (data.RelatedTopics.length === 0) {
-            resultsDiv.innerHTML = "Ничего не найдено 😢";
-            return;
-        }
+    function clickAction(type) {
+      points += 1 + Math.floor(level / 2); // бонус от уровня
+      counter.textContent = points;
 
-        data.RelatedTopics.slice(0, 10).forEach(item => {
-            if (item.Text && item.FirstURL) {
-                let div = document.createElement("div");
-                div.className = "result";
+      // случайный звук в зависимости от действия
+      let snd = sounds[type] || sounds.hand;
+      snd.currentTime = 0;
+      snd.play().catch(e => console.log("Автозапуск звука заблокирован браузером"));
 
-                div.innerHTML = `
-                    <a href="${item.FirstURL}" target="_blank">${item.Text}</a>
-                `;
+      // прогресс
+      level = Math.min(Math.floor(points / 30), 4);
+      levelText.textContent = `Уровень возбуждения: ${level * 20}%`;
 
-                resultsDiv.appendChild(div);
-            }
-        });
+      // смена картинки
+      girl.src = stages[level];
 
-    } catch (e) {
-        resultsDiv.innerHTML = "Ошибка загрузки 😬";
+      if (level === 4 && points >= 150) {
+        setTimeout(() => {
+          sounds.finish.currentTime = 0;
+          sounds.finish.play().catch(()=>{});
+          alert("Она кончила... ты её довёл до предела 😈\n\nПродолжай или перезагрузи для новой сессии");
+        }, 400);
+      }
     }
-}
 
-// Enter
-document.getElementById("query").addEventListener("keypress", function(e) {
-    if (e.key === "Enter") search();
-});
-</script>
+    // опционально: клик по самой картинке = рука
+    girl.onclick = () => clickAction('hand');
+
+    // автосохранение (localStorage)
+    if (localStorage.getItem('hornyPoints')) {
+      points = parseInt(localStorage.getItem('hornyPoints')) || 0;
+      level = Math.min(Math.floor(points / 30), 4);
+      counter.textContent = points;
+      levelText.textContent = `Уровень возбуждения: ${level * 20}%`;
+      girl.src = stages[level];
+    }
+
+    window.onbeforeunload = () => {
+      localStorage.setItem('hornyPoints', points);
+    };
+  </script>
 
 </body>
 </html>
